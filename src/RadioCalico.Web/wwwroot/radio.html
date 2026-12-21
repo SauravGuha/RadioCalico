@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radio Calico Live</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/radio.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/radio.html" aria-label="Radio Calico home">
+      <span>Radio</span>
+      <img src="img/radiocalico-logo.png" alt="" width="48" height="48">
+      <span>Calico</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container grid">
+        <div class="cover-col">
+          <img id="np-art" class="cover" alt="" hidden>
+        </div>
+
+        <div class="info-col">
+          <p class="eyebrow">Now playing</p>
+          <h1 id="np-title">Waiting for track info…</h1>
+          <h3 id="np-artist" class="artist"></h3>
+          <p class="np-meta" id="np-meta"></p>
+          <div class="badges" id="np-badges"></div>
+
+          <div class="votes" role="group" aria-label="Rate this track">
+            <span class="votes-label">Rate this track</span>
+            <button id="vote-up" class="vote-btn" type="button" aria-pressed="false" aria-label="Upvote" disabled>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v10H4V10h3z"/><path d="M7 10l4-7a2 2 0 0 1 2 2v4h6a2 2 0 0 1 2 2l-1.5 7.5A2 2 0 0 1 17.5 20H7"/></svg>
+              <span id="vote-up-count">0</span>
+            </button>
+            <button id="vote-down" class="vote-btn" type="button" aria-pressed="false" aria-label="Downvote" disabled>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate(180deg)"><path d="M7 10v10H4V10h3z"/><path d="M7 10l4-7a2 2 0 0 1 2 2v4h6a2 2 0 0 1 2 2l-1.5 7.5A2 2 0 0 1 17.5 20H7"/></svg>
+              <span id="vote-down-count">0</span>
+            </button>
+            <span class="vote-status" id="vote-status" aria-live="polite"></span>
+          </div>
+
+          <div class="player-bar">
+            <button id="play" class="play-btn" type="button" aria-label="Play" disabled>
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+            </button>
+
+            <div class="player-status">
+              <div class="status" id="status">Loading stream…</div>
+              <div class="level" id="level"></div>
+            </div>
+
+            <div class="volume">
+              <svg class="volume-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+              <input id="volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume" aria-describedby="volume-value">
+              <span id="volume-value" class="volume-value" aria-live="polite">100%</span>
+            </div>
+
+            <div class="quality">
+              <label for="quality">Quality</label>
+              <select id="quality" disabled>
+                <option value="-1">Auto</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="recent">
+      <div class="container">
+        <h2>Previous tracks</h2>
+        <ul class="history" id="np-history"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Radio Calico · Ad-free · Data-free · Subscription-free</p>
+    </div>
+  </footer>
+
+  <!-- Hidden audio element; hls.js attaches the stream to it. -->
+  <audio id="audio" preload="none"></audio>
+
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+  <script src="js/radio.js"></script>
+</body>
+</html>
